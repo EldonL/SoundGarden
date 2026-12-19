@@ -1,5 +1,10 @@
 {
   "dependencies": {
+    "com.bytedance.pico.mcp-extensions": "https://github.com/Pico-Developer/Unity-MCP-Extensions.git#7c473b1f66052d17d3c0aaf11553de6189e953dd",
+    "com.bytedance.pico.xr": "https://github.com/Pico-Developer/PICO-Unity-SDK.git?path=/XR#a4010e79840d27b66e1dc564784217f7a1ea6654",
+    "com.unity.xr.hands": "1.7.3",
+    "com.unity.xr.interaction.toolkit": "3.4.0",
+    "com.unity.xr.management": "4.6.1",
     "com.unity.ai.navigation": "2.0.16",
     "com.unity.collab-proxy": "2.14.0",
     "com.unity.ide.rider": "3.1.0",
@@ -44,6 +49,7 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
+    "com.unity.modules.xr": "1.0.0",
+    "com.unity.pipeline": "1.2.0"
   }
 }
