@@ -12,7 +12,7 @@ namespace CupTossGameTesting
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            if (SceneManager.GetActiveScene().path == "Assets/_PicoSpaceProgram/Scenes/CupToss.unity")
+            if (SceneManager.GetActiveScene().path == "Assets/_SoundGarden/Scenes/CupToss.unity")
                 new GameObject("Cup Toss").AddComponent<CupTossGame>();
         }
 
