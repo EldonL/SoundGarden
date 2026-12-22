@@ -150,6 +150,8 @@ PlayerSettings:
   bundleVersion: 0.1.0
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - {fileID: 11400000, guid: e3542af88dd16b844855351d35d3b885, type: 2}
+  - {fileID: 3787025339931301191, guid: 6f83f146e60bf8742b353f81e52a7d49, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -936,7 +938,7 @@ PlayerSettings:
   cloudProjectId: 6fb87f90-75fe-4a5b-8e7d-166802ae05a1
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: SoundGarden
+  projectName: AIPicoSpaceProgram
   organizationId: eldon
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

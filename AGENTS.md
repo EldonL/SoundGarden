@@ -7,6 +7,11 @@
 - Target Android on PICO OS 6 using the native PICO XR loader, URP and XR Hands. Keep the OS 6 SDK in `Packages/manifest.json`. Avoid the legacy PICO Unity Integration SDK.
 - Keep project assets under `Assets/_SoundGarden/`. Preserve Unity `.meta` files and GUIDs when moving assets. Leave imported samples and package caches unchanged unless the task specifically requires edits.
 
+## GitHub Issues
+
+- Use GitHub Issues on the repository's `origin` as the shared task list. At the start of issue-related work, use `gh` to refresh the relevant issues and read recent comments. Check for duplicates before creating tickets.
+- Before reporting progress, recheck the issue and include its link. Preserve teammates' edits. Only post updates, change assignments or close issues when authorized. If GitHub is unavailable, report what remains unsynced.
+
 ## Cup Toss
 
 - The scene is `Assets/_SoundGarden/Scenes/CupToss.unity`. The game creates its table, cups, ball and diagnostics at runtime in `Assets/_SoundGarden/Scripts/CupTossTestingSample/CupTossGame.cs`.

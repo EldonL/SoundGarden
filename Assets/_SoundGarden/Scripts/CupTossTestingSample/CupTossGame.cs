@@ -7,7 +7,7 @@ using UnityEngine.XR.Hands;
 namespace CupTossGameTesting
 {
 
-    public sealed class CupTossGame : MonoBehaviour
+    public sealed partial class CupTossGame : MonoBehaviour
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -24,7 +24,10 @@ namespace CupTossGameTesting
         readonly int[] touching = { -1, -1 };
         readonly Queue<(float time, Vector3 point)> history = new();
         readonly Color ink = new Color32(17, 31, 66, 255), mint = new Color32(36, 229, 186, 255);
-        Rigidbody ball;
+        Rigidbody ball, carrot, held;
+        readonly Rigidbody[] aimedObject = new Rigidbody[2];
+        BoxCollider carrotCollider;
+
         Material ballMaterial;
         readonly Color orange = new Color32(255, 98, 36, 255);
         readonly float[] aimUntil = { -1f, -1f };
@@ -134,8 +137,11 @@ namespace CupTossGameTesting
             ball.interpolation = RigidbodyInterpolation.Interpolate;
             ball.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             score = Label("", new(0, 1.53f, 1.38f), .012f);
+            SetUpCarrot();
+            SetUpKitchen();
             CreateTrackingPanel();
-            Label("Point at the ball. Pinch when yellow.\nToss and release. Push Reset to replay.", new(0, 1.67f, 1.38f), .005f);
+            Label("Point and pinch to grab. Open your fingers to release.\nChop the carrot. Shake pepper over the pot.",
+                new(0, 1.67f, 1.38f), .005f);
             for (int i = 0; i < 3; i++)
             {
                 Vector3 p = new((i - 1) * .19f, .765f, .32f);
@@ -156,17 +162,63 @@ namespace CupTossGameTesting
             body.rotation = transform.rotation;
         }
 
+        void SetUpCarrot()
+        {
+            var instance = GameObject.Find("Carrot (1)");
+            if (!instance || !instance.TryGetComponent<MeshFilter>(out var mesh) || !mesh.sharedMesh)
+                return;
+
+            Bounds bounds = mesh.sharedMesh.bounds;
+            carrotCollider = instance.AddComponent<BoxCollider>();
+            carrotCollider.center = bounds.center;
+            carrotCollider.size = bounds.size;
+            carrot = instance.AddComponent<Rigidbody>();
+            carrot.mass = .12f;
+            carrot.interpolation = RigidbodyInterpolation.Interpolate;
+            float longest = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
+            if (longest > .001f) instance.transform.localScale = Vector3.one * (.20f / longest);
+            ResetCarrot();
+        }
+
+        void ResetCarrot()
+        {
+            if (!carrot) return;
+            carrot.gameObject.SetActive(true);
+            if (held == carrot) EndGrab(Vector3.zero);
+            Vector3 center = transform.TransformPoint(new Vector3(.29f, Deck + .105f, .52f));
+            Place(carrot, transform.InverseTransformPoint(center -
+                transform.rotation * Vector3.Scale(carrotCollider.center, carrot.transform.lossyScale)));
+        }
+
+        Vector3 GrabOffset(Rigidbody item)
+        {
+            if (item == carrot) return item.transform.TransformVector(carrotCollider.center);
+            return KitchenOffset(item);
+        }
+
+        void EndGrab(Vector3 velocity)
+        {
+            if (!held) return;
+            held.isKinematic = false;
+            held.detectCollisions = true;
+            held.linearVelocity = velocity;
+            held = null;
+            owner = -1;
+            history.Clear();
+        }
+
         void NewBall()
         {
             aimUntil[0] = aimUntil[1] = -1f;
-            owner = -1;
-            history.Clear();
+            if (held == ball) EndGrab(Vector3.zero);
             ball.detectCollisions = true;
             Place(ball, new(0, Deck + .057f, .43f));
         }
 
         void ResetRound()
         {
+            ResetCarrot();
+            ResetKitchen();
             points = 0;
             celebration = 0;
             score.text = "CUP TOSS    0 / 6";
@@ -215,7 +267,8 @@ namespace CupTossGameTesting
             displayedOwner = owner;
             bool running = hands != null && hands.running;
             trackingHeader.text = !running ? "XR HANDS  /  OFFLINE" :
-                owner == 0 ? "BALL  /  LEFT HAND" : owner == 1 ? "BALL  /  RIGHT HAND" : "BALL  /  FREE";
+                owner < 0 ? "BALL / CARROT  /  FREE" :
+                held.name + (owner == 0 ? "  /  LEFT HAND" : "  /  RIGHT HAND");
             trackingHeader.color = running ? mint : Color.yellow;
             for (int i = 0; i < 2; i++)
             {
@@ -230,7 +283,8 @@ namespace CupTossGameTesting
                 }
                 bool aimed = owner < 0 && Time.time <= aimUntil[i];
                 string gesture = needsOpen[i] ? "Open first" : closed[i] ? "Pinched" : "Open";
-                string target = owner == i ? "Held" : owner >= 0 ? "Busy" : aimed ? "On ball" : "Off ball";
+                string target = owner == i ? "Held" : owner >= 0 ? "Busy" :
+                    aimed && aimedObject[i] ? "On " + aimedObject[i].name : "Off target";
                 row.color = owner == i ? mint : aimed ? Color.yellow : Color.white;
                 row.text = $"{side}   {pinchGap[i] * 100:F1} cm   {gesture}   {target}";
             }
@@ -269,9 +323,11 @@ namespace CupTossGameTesting
                 Track(hands.rightHand, 1);
             }
             else CancelTracking();
+            RecoverKitchenTools();
             UpdateTrackingPanel();
-            ballMaterial.color = owner >= 0 ? mint : highlighted ? Color.yellow : orange;
+            ballMaterial.color = held == ball ? mint : highlighted ? Color.yellow : orange;
             if (owner < 0 && (ball.position.y < transform.position.y - .3f || Vector3.Distance(ball.position, transform.position) > 4)) NewBall();
+            if (carrot && held != carrot && carrot.position.y < transform.position.y + Deck - .3f) ResetCarrot();
             for (int i = 0; i < 6; i++)
             {
                 if (tipped[i] || (cups[i].transform.up.y > .55f && cups[i].position.y > transform.position.y + Deck - .12f)) continue;
@@ -284,9 +340,9 @@ namespace CupTossGameTesting
         }
 
         // Use the fingertip's screen direction so webcam depth needn't match the ball.
-        bool AimedAtBall(Vector3 point)
+        bool AimedAt(Vector3 point, Vector3 center)
         {
-            Vector3 offset = ball.position - eye.position;
+            Vector3 offset = center - eye.position;
             Vector3 direction = (point - eye.position).normalized;
             float along = Vector3.Dot(offset, direction);
             float tolerance = .065f + .055f * along;
@@ -299,7 +355,7 @@ namespace CupTossGameTesting
             if (!hand.isTracked || !hand.GetJoint(XRHandJointID.IndexTip).TryGetPose(out var finger)
                 || !hand.GetJoint(XRHandJointID.ThumbTip).TryGetPose(out var thumb))
             {
-                if (owner == id) NewBall();
+                if (owner == id) CancelGrab();
                 pinchGap[id] = hand.isTracked ? -2f : -1f;
                 needsOpen[id] = true;
                 closed[id] = true;
@@ -320,12 +376,13 @@ namespace CupTossGameTesting
             var ray = new Ray(eye.position, (pinch - eye.position).normalized);
             if (owner == id)
             {
-                if (history.Count > 0 && Vector3.Distance(ball.position, pinch) > .22f) { NewBall(); return; }
+                if (history.Count > 0 && Vector3.Distance(held.position + GrabOffset(held), pinch) > .22f) { CancelGrab(); return; }
                 while (history.Count > 0 && Time.time - history.Peek().time > .115f) history.Dequeue();
                 if (down)
                 {
+                    UpdateKitchenGesture(pinch, finger.rotation);
                     history.Enqueue((Time.time, pinch));
-                    ball.position = pinch;
+                    held.position = pinch - GrabOffset(held);
                     return;
                 }
                 Vector3 velocity = Vector3.zero;
@@ -333,21 +390,17 @@ namespace CupTossGameTesting
                 {
                     var first = history.Peek();
                     // Ignore finger spread on release. Use the last closed pinch instead.
-                    velocity = Vector3.ClampMagnitude((ball.position - first.point) / Mathf.Max(.035f, Time.time - first.time), 6);
+                    velocity = Vector3.ClampMagnitude((held.position + GrabOffset(held) - first.point) / Mathf.Max(.035f, Time.time - first.time), 6);
                 }
                 float forward = Vector3.Dot(velocity, transform.forward);
-                if (assist && (forward > .22f || (velocity.y > .38f && forward > -.15f)))
+                if (held == ball && assist && (forward > .22f || (velocity.y > .38f && forward > -.15f)))
                 {
                     Vector3 target = transform.TransformPoint(new(0, .98f, 1.28f));
                     Vector3 delta = target - ball.position;
                     float flight = Mathf.Clamp(delta.magnitude / 3f, .28f, .48f);
                     velocity = Vector3.Lerp(velocity, delta / flight - Physics.gravity * flight * .5f, .88f);
                 }
-                owner = -1;
-                ball.isKinematic = false;
-                ball.detectCollisions = true;
-                ball.linearVelocity = Vector3.ClampMagnitude(velocity, 6);
-                history.Clear();
+                EndGrab(Vector3.ClampMagnitude(velocity, 6));
                 return;
             }
             int contact = -1;
@@ -370,25 +423,49 @@ namespace CupTossGameTesting
             touching[id] = contact;
             if (owner >= 0) return;
             // Keep the target briefly while the finger curls toward the thumb.
-            if (Vector3.Distance(pinch, ball.position) < .16f || AimedAtBall(tip) || AimedAtBall(pinch))
+            bool Targets(Vector3 center) => Vector3.Distance(pinch, center) < .16f
+                || AimedAt(tip, center) || AimedAt(pinch, center);
+
+            Rigidbody candidate = Targets(ball.position) ? ball : null;
+            if (carrot && carrot.gameObject.activeInHierarchy)
+            {
+                Vector3 center = carrot.position + GrabOffset(carrot);
+                if (Targets(center) && (!candidate ||
+                    Vector3.Distance(pinch, center) < Vector3.Distance(pinch, ball.position)))
+                    candidate = carrot;
+            }
+            candidate = FindKitchenTarget(candidate, pinch, Targets);
+            if (candidate)
+            {
+                aimedObject[id] = candidate;
                 aimUntil[id] = Time.time + .16f;
-            if (Time.time > aimUntil[id]) return;
-            if (!down) highlighted = true;
+            }
+            if (Time.time > aimUntil[id] || !aimedObject[id]) return;
+            if (!down && aimedObject[id] == ball) highlighted = true;
             if (select)
             {
                 owner = id;
+                held = aimedObject[id];
                 aimUntil[0] = aimUntil[1] = -1f;
-                ball.isKinematic = true;
-                ball.detectCollisions = false;
-                ball.position = pinch;
+                held.isKinematic = true;
+                held.detectCollisions = false;
+                held.position = pinch - GrabOffset(held);
+                BeginKitchenGesture(pinch, finger.rotation);
                 history.Clear();
                 history.Enqueue((Time.time, pinch));
             }
         }
 
+        void CancelGrab()
+        {
+            if (held == carrot) ResetCarrot();
+            else if (held == ball) NewBall();
+            else if (held) ResetKitchenTool(held);
+        }
+
         void CancelTracking()
         {
-            if (owner >= 0 && ball) NewBall();
+            if (owner >= 0) CancelGrab();
             closed[0] = closed[1] = true;
             needsOpen[0] = needsOpen[1] = true;
             aimUntil[0] = aimUntil[1] = -1f;
