@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.XR.PXR_ProjectSetting
   useContentProtect: 0
   handTracking: 1
-  adaptiveHand: 0
+  adaptiveHand: 1
   highFrequencyHand: 0
   openMRC: 1
   faceTracking: 0
