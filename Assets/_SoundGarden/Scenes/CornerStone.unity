@@ -12519,6 +12519,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2832331016450934123}
   - component: {fileID: 6730044672306722172}
+  - component: {fileID: 2008734902}
   m_Layer: 0
   m_Name: Select Input
   m_TagString: Untagged
@@ -13544,6 +13545,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1551366800282432914}
   - component: {fileID: 4234401886418808293}
+  - component: {fileID: 2008734901}
   m_Layer: 0
   m_Name: Select Input
   m_TagString: Untagged
@@ -14285,7 +14287,7 @@ PrefabInstance:
     - target: {fileID: 4808866746549998793, guid: b200f6587d118224eba8467281481800, type: 3}
       propertyPath: m_SelectInput.m_ObjectReferenceObject
       value: 
-      objectReference: {fileID: 4234401886418808293}
+      objectReference: {fileID: 2008734901}
     - target: {fileID: 4808866746549998793, guid: b200f6587d118224eba8467281481800, type: 3}
       propertyPath: m_UIPressInput.m_ObjectReferenceObject
       value: 
@@ -14381,7 +14383,7 @@ PrefabInstance:
     - target: {fileID: 2442306273320644280, guid: 3df3e1220f2164f448701a6de8084f92, type: 3}
       propertyPath: m_SelectInput.m_ObjectReferenceObject
       value: 
-      objectReference: {fileID: 6730044672306722172}
+      objectReference: {fileID: 2008734902}
     - target: {fileID: 2442306273320644280, guid: 3df3e1220f2164f448701a6de8084f92, type: 3}
       propertyPath: m_UIPressInput.m_ObjectReferenceObject
       value: 
@@ -14962,6 +14964,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2609991494921256999}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2008734901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5323647229090770512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a83f0a9df34989b046f1c63e60f247, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SoundGarden.FistSelectReader
+  nativeSelectReader: {fileID: 4234401886418808293}
+  rightHand: 1
+--- !u!114 &2008734902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2611266366292535140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a83f0a9df34989b046f1c63e60f247, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SoundGarden.FistSelectReader
+  nativeSelectReader: {fileID: 6730044672306722172}
+  rightHand: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
