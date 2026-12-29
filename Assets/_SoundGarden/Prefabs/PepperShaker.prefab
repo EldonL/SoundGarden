@@ -71,8 +71,8 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e3f1e8b73d6142a19f1334b348fb6b10, type: 3}
   m_PrefabInstance: {fileID: 1295160726266737531}
   m_PrefabAsset: {fileID: 0}
---- !u!136 &5288743441493078392
-CapsuleCollider:
+--- !u!65 &5288743441493078392
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -90,9 +90,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.04
-  m_Height: 0.11825
-  m_Direction: 1
+  m_Size: {x: 0.08, y: 0.11825, z: 0.08}
   m_Center: {x: 0, y: 0.05, z: 0}
 --- !u!54 &3301058106322320839
 Rigidbody:

@@ -98,8 +98,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &2224741519260124526
-CapsuleCollider:
+--- !u!65 &2224741519260124526
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -117,9 +117,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.044710957
-  m_Height: 0.23015851
-  m_Direction: 1
+  m_Size: {x: 0.089421914, y: 0.23015851, z: 0.089421914}
   m_Center: {x: -0.003289044, y: 0.019943416, z: 0.000009358861}
 --- !u!54 &8708920977645055363
 Rigidbody:
