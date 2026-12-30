@@ -134,6 +134,7 @@ MonoBehaviour:
   m_Name: PICO4ControllerProfile Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.Interactions.PICO4ControllerProfile
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO4 Touch Controller Profile
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.input.PICO4touch
@@ -223,6 +224,7 @@ MonoBehaviour:
   m_Name: PICOFeature Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.PICOFeature
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO XR Support
   version: 6.3.2
   featureIdInternal: com.unity.openxr.feature.pico
@@ -357,6 +359,7 @@ MonoBehaviour:
   m_Name: PICOSpatialMesh Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.PICOSpatialMesh
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO Spatial Mesh
   version: 1.0.0
   featureIdInternal: com.pico.openxr.feature.spatialmesh
@@ -518,6 +521,7 @@ MonoBehaviour:
   m_Name: PICONeo3ControllerProfile Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.Interactions.PICONeo3ControllerProfile
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO Neo3 Touch Controller Profile
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.input.PICONeo3touch
@@ -652,6 +656,7 @@ MonoBehaviour:
   m_Name: FoveationFeature Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.FoveationFeature
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: OpenXR Foveation
   version: 6.3.2
   featureIdInternal: com.pico.openxr.feature.foveation
@@ -780,6 +785,7 @@ MonoBehaviour:
   m_Name: PassthroughFeature Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.PassthroughFeature
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: OpenXR Passthrough
   version: 6.3.2
   featureIdInternal: com.pico.openxr.feature.passthrough
@@ -802,7 +808,6 @@ MonoBehaviour:
   m_Name: Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: 3335497770625911133}
   - {fileID: -6594181636112885866}
   - {fileID: 142847342327859288}
   - {fileID: 1901447680231347478}
@@ -828,21 +833,7 @@ MonoBehaviour:
   - {fileID: 4319886999144270064}
   - {fileID: -8975964849591211673}
   - {fileID: 1928935057309832866}
-  - {fileID: 6728112345671691371}
-  - {fileID: 6961315176928471549}
-  - {fileID: -2651658363236716142}
-  - {fileID: -2267691753235612760}
   - {fileID: 6776197299020995567}
-  - {fileID: 4588594176958974483}
-  - {fileID: 2105111408005297583}
-  - {fileID: -3714638947674301664}
-  - {fileID: 3544798098440666886}
-  - {fileID: -503367986722264901}
-  - {fileID: -6072192952826889985}
-  - {fileID: -7192029937775323634}
-  - {fileID: -8409718202430047076}
-  - {fileID: 7053090748152718109}
-  - {fileID: 5139999779306556303}
   - {fileID: -3689764680216351883}
   - {fileID: -6939782138870199080}
   - {fileID: 7920618929418822975}
@@ -966,6 +957,7 @@ MonoBehaviour:
   m_Name: PICOSpatialAnchor Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.PICOSpatialAnchor
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO Spatial Anchor
   version: 1.0.0
   featureIdInternal: com.pico.openxr.feature.spatialanchor
@@ -1273,6 +1265,7 @@ MonoBehaviour:
   m_Name: FacialSimulationFeature Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.FacialSimulationFeature
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO Facial Simulation
   version: 6.3.2
   featureIdInternal: com.pico.openxr.feature.PICO_FacialSimulation
@@ -1363,6 +1356,7 @@ MonoBehaviour:
   m_Name: OpenXRExtensions Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.OpenXRExtensions
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO OpenXR Features
   version: 6.3.2
   featureIdInternal: com.unity.openxr.pico.features
@@ -1390,6 +1384,7 @@ MonoBehaviour:
   m_Name: PICOSceneCapture Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.PICOSceneCapture
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO Scene Capture
   version: 1.0.0
   featureIdInternal: com.pico.openxr.feature.scenecapture
@@ -1502,6 +1497,7 @@ MonoBehaviour:
   m_Name: BodyTrackingFeature Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.BodyTrackingFeature
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO Body Tracking
   version: 6.3.2
   featureIdInternal: com.pico.openxr.feature.PICO_BodyTracking
@@ -1524,6 +1520,7 @@ MonoBehaviour:
   m_Name: PICOG3ControllerProfile Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.Interactions.PICOG3ControllerProfile
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICOG3 Touch Controller Profile
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.input.PICOG3touch
@@ -1621,6 +1618,7 @@ MonoBehaviour:
   m_Name: LayerSecureContentFeature Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.LayerSecureContentFeature
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: OpenXR Composition Layer Secure Content
   version: 6.3.2
   featureIdInternal: com.pico.openxr.feature.LayerSecureContent
@@ -1687,6 +1685,7 @@ MonoBehaviour:
   m_Name: DisplayRefreshRateFeature Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.DisplayRefreshRateFeature
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: OpenXR Display Refresh Rate
   version: 6.3.2
   featureIdInternal: com.pico.openxr.feature.refreshrate
@@ -1731,6 +1730,7 @@ MonoBehaviour:
   m_Name: PICO4UltraControllerProfile Android
   m_EditorClassIdentifier: ByteDance.PICO.XR::ByteDance.PICO.OpenXR.Interactions.PICO4UltraControllerProfile
   m_enabled: 0
+  <failedInitialization>k__BackingField: 0
   nameUi: PICO4 Ultra Touch Controller Profile
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.input.PICO4Ultratouch
