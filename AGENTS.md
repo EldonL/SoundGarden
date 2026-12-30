@@ -23,6 +23,28 @@
 - For file-only changes, review the diff and run `git diff --check`. Identify anything that still needs compilation or runtime verification.
 - Report Editor and emulator tests separately. A desktop keyboard test cannot verify XR hand input. For emulator tests, check that the room and game objects are visible, both hands report fingertip data, a pinch grabs the highlighted ball, and releasing it can score. Verify Reset and New Ball.
 
+## Android builds
+
+Open **File → Build Profiles**, switch the active platform to **Android**, and check that the scene you want to test is enabled. Use **CornerStone** for the kitchen objects and interaction demo. Save each platform's APK under a different filename.
+
+### Meta Quest
+
+1. Select **SoundGarden → Android → Prepare Quest Build** to select the Android OpenXR loader. Wait for Unity to finish compiling.
+2. Connect the Quest by USB with developer mode enabled. Accept the USB debugging prompt in the headset if it appears.
+3. In **File → Build Profiles**, select the Quest under **Run Device**, then click **Build And Run**. If you chose **Build**, use `adb devices -l` to identify the Quest and run `adb -s <quest-serial> install -r <quest-apk>`.
+4. In CornerStone, use your tracked hands to pick up and release the carrot, kitchen knife, and pepper shaker.
+
+### PICO OS 6 emulator
+
+1. Select **SoundGarden → Android → Prepare PICO Build** to select the native PICO loader. Wait for Unity to finish compiling.
+2. In **File → Build Profiles**, click **Build** and save the PICO APK.
+3. Start **SpaceProgramXR** from your configured PICO CLI environment with `pico-cli emulator start --avd SpaceProgramXR`. Wait for the emulator Home screen.
+4. Drag the PICO APK onto the emulator window, or use `pico-cli device list` and then `pico-cli app install <pico-apk> --replace --device <emulator-serial>`. Open SoundGarden from the emulator app library.
+5. In CornerStone, pick up and release all three kitchen objects with emulator hand tracking.
+
+Run the appropriate **Prepare** command when switching platforms. Unity keeps the last selected Android loader for subsequent builds.
+
+
 <!-- pico-cli:plugin-context:pico-unity-agentic-tools:start -->
 ## Plugin Context
 
