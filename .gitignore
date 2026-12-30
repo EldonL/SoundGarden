@@ -160,3 +160,7 @@ crashlytics-build.properties
 /.pico/
 /.pico-setup-resources.*.tmp/
 # <<< pico-cli managed <<<
+
+# Generated Meta XR editor build config
+/Assets/Resources/OVRBuildConfig.asset
+/Assets/Resources/OVRBuildConfig.asset.meta
