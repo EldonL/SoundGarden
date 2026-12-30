@@ -841,7 +841,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: PICO_SPATIALIZER;ENABLE_PICO_XR_SDK
+    Android: PICO_SPATIALIZER;ENABLE_PICO_OPENXR_SDK;ENABLE_PICO_INTERACTION_PACK
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
