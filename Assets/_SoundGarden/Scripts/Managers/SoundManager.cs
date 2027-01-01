@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using SoundGarden.Food;
+using SoundGarden.Managers;
 using UnityEngine;
 
 [RequireComponent(typeof(AudioSource))]
@@ -7,12 +8,24 @@ public class SoundManager : MonoBehaviour
 {
     private readonly Dictionary<AudioClip, AudioSource> _foodLoops = new();
     private const double ScheduleLeadSeconds = 0.1;
+    [SerializeField] private Transform _spawnLocation;
     private AudioSource _audioSource;
     private double _loopStartDspTime;
 
     private void Awake()
     {
         _audioSource = GetComponent<AudioSource>();
+    }
+
+    private void Start()
+    {
+        if (_spawnLocation == null)
+            return;
+
+        var waterFoodItem = GameManager.Instance.GetFoodItemObject(FoodId.Water);
+        var waterAudioClip = GameManager.Instance.GetFoodItemAudioClip(FoodId.Water);
+        var spawnedWater = Instantiate(waterFoodItem, _spawnLocation.position, _spawnLocation.rotation, _spawnLocation);
+        spawnedWater.Init(FoodId.Water, waterAudioClip);
     }
 
     internal void PlayFoodClip(FoodItem foodItem)

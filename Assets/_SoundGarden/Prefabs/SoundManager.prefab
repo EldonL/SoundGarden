@@ -92,7 +92,7 @@ Transform:
   m_GameObject: {fileID: 3446379162954885172}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -146,6 +146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a324f281b94ee174f864ec3952d8ee5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  _spawnLocation: {fileID: 3089035331184264358}
 --- !u!82 &1884629910758448106
 AudioSource:
   m_ObjectHideFlags: 0

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Water
   m_EditorClassIdentifier: Assembly-CSharp::FoodItemSO
   _foodIdEnum: 1
-  _foodPrefab: {fileID: 0}
-  _foodAudioClip: {fileID: 8300000, guid: ecf85dfe8d0b45f4abba4782aa0b3ba7, type: 3}
+  _foodPrefab: {fileID: 6101487067057343901, guid: f397df17a32f43108e648974f30082d6, type: 3}
+  _foodAudioClip: {fileID: 8300000, guid: 7255b8d5e5b04af41a1b4fb751776e69, type: 3}
