@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 353676293635608746}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.028699996, y: 0.734, z: 0.09700002}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -64,7 +64,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75606d8b95754102a93276b1f65ad96f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundGarden.Food.FoodCollider
   _soundManager: {fileID: 8597480303679617232}
 --- !u!1 &3872554612901876057
@@ -221,15 +221,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1617896918771766416, guid: 9fe59f3cab4e4337a1b76756e946278a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.021999996
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1617896918771766416, guid: 9fe59f3cab4e4337a1b76756e946278a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.689
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1617896918771766416, guid: 9fe59f3cab4e4337a1b76756e946278a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.09700002
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1617896918771766416, guid: 9fe59f3cab4e4337a1b76756e946278a, type: 3}
       propertyPath: m_LocalRotation.w

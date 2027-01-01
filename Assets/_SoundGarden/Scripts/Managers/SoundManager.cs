@@ -6,7 +6,9 @@ using UnityEngine;
 public class SoundManager : MonoBehaviour
 {
     private readonly Dictionary<AudioClip, AudioSource> _foodLoops = new();
+    private const double ScheduleLeadSeconds = 0.1;
     private AudioSource _audioSource;
+    private double _loopStartDspTime;
 
     private void Awake()
     {
@@ -16,13 +18,23 @@ public class SoundManager : MonoBehaviour
     internal void PlayFoodClip(FoodItem foodItem)
     {
         var clip = foodItem.FoodAudioClip;
-        if (clip == null || _foodLoops.ContainsKey(clip))
+        if (clip == null || clip.samples == 0 || _foodLoops.ContainsKey(clip))
+            return;
+
+        if (clip.loadState == AudioDataLoadState.Unloaded && !clip.LoadAudioData())
             return;
 
         var source = _foodLoops.Count == 0 ? _audioSource : AddLoopSource();
         source.clip = clip;
         source.loop = true;
-        source.Play();
+        // Calculate the layer's phase at the scheduled start, rather than at the trigger time.
+        double startDspTime = AudioSettings.dspTime + ScheduleLeadSeconds;
+        if (_foodLoops.Count == 0)
+            _loopStartDspTime = startDspTime;
+
+        double elapsed = startDspTime - _loopStartDspTime;
+        source.timeSamples = (int)(elapsed * source.pitch * clip.frequency % clip.samples);
+        source.PlayScheduled(startDspTime);
         _foodLoops.Add(clip, source);
     }
 
