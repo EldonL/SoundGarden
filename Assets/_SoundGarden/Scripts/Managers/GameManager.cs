@@ -1,3 +1,4 @@
+using SoundGarden.Food;
 using UnityEngine;
 
 
@@ -7,7 +8,6 @@ namespace SoundGarden.Managers
     {
         public static GameManager Instance; 
         [SerializeField] private FoodItemManagerSO _foodItemManagerSO; 
-        public FoodItemManagerSO FoodItemManagerSO { get => _foodItemManagerSO; }
 
         private void Awake()
         {
@@ -19,6 +19,12 @@ namespace SoundGarden.Managers
             {
                 Instance = this;
             }
+        }
+
+        internal FoodItem GetFoodItemObject(FoodId foodId)
+        {
+            var result = _foodItemManagerSO.FoodItems.Find(foodItem => foodItem._FoodIdEnum == foodId);
+            return result.FoodPrefab;
         }
     }
 
