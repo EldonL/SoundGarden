@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Carrot
   m_EditorClassIdentifier: Assembly-CSharp::FoodItemSO
   _foodIdEnum: 2
-  _foodPrefab: {fileID: 0}
-  _foodAudioClip: {fileID: 0}
+  _foodPrefab: {fileID: 3261624561151137942, guid: 3fe53783189d42443bd5639bafa2a954, type: 3}
+  _foodAudioClip: {fileID: 8300000, guid: 76b39ce3fcb26834287f73644dfdc867, type: 3}

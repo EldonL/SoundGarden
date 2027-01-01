@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 889335}
   - component: {fileID: 889334}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: TemporarySurface
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -224,12 +224,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 889333}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.18139, y: 0.19, z: 1.866}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.18139, y: 0.19, z: 1.7080001}
   m_LocalScale: {x: 3.44, y: 1, z: 3.75}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 451657272}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4041298
 GameObject:
@@ -7524,6 +7524,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 889337}
   - {fileID: 60040159}
   - {fileID: 1374294046}
   - {fileID: 643904484}
@@ -39924,7 +39925,6 @@ SceneRoots:
   - {fileID: 451657272}
   - {fileID: 519496623}
   - {fileID: 191656238}
-  - {fileID: 889337}
   - {fileID: 1481154484}
   - {fileID: 884474958}
   - {fileID: 1356714598}

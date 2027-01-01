@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Pepper
   m_EditorClassIdentifier: Assembly-CSharp::FoodItemSO
   _foodIdEnum: 3
-  _foodPrefab: {fileID: 0}
-  _foodAudioClip: {fileID: 0}
+  _foodPrefab: {fileID: 1558936704945276782, guid: 0954848621f8403bb298363a95a538e1, type: 3}
+  _foodAudioClip: {fileID: 8300000, guid: 434836cc411f3694dae0dd054696fffc, type: 3}

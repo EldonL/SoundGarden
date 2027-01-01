@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoodItemSO
   _foodIdEnum: 1
   _foodPrefab: {fileID: 0}
-  _foodAudioClip: {fileID: 0}
+  _foodAudioClip: {fileID: 8300000, guid: ecf85dfe8d0b45f4abba4782aa0b3ba7, type: 3}
