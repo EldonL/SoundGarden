@@ -26,6 +26,12 @@ namespace SoundGarden.Managers
             var result = _foodItemManagerSO.FoodItems.Find(foodItem => foodItem._FoodIdEnum == foodId);
             return result.FoodPrefab;
         }
+
+        internal AudioClip GetFoodItemAudioClip(FoodId foodId)
+        {
+            var result = _foodItemManagerSO.FoodItems.Find(foodItem => foodItem._FoodIdEnum == foodId);
+            return result.FoodAudioClip;
+        }
     }
 
 }
