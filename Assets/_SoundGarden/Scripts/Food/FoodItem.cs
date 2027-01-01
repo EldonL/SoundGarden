@@ -5,14 +5,14 @@ namespace SoundGarden.Food
     public class FoodItem : MonoBehaviour
     {
         private FoodId _foodId;
-        private AudioClip _audioClip;
+        private AudioClip _foodAudioClip;
 
-        public AudioClip AudioClip => _audioClip;
+        public AudioClip FoodAudioClip => _foodAudioClip;
 
         internal void Init(FoodId foodId, AudioClip audioClip)
         {
             _foodId = foodId;
-            _audioClip = audioClip;
+            _foodAudioClip = audioClip;
         }
 
     }

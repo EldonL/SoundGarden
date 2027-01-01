@@ -13,6 +13,6 @@ public class SoundManager : MonoBehaviour
 
     internal void PlayFoodClip(FoodItem foodItem)
     {
-        _audioSource.PlayOneShot(foodItem.AudioClip);
+        _audioSource.PlayOneShot(foodItem.FoodAudioClip);
     }
 }
