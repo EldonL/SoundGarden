@@ -29,7 +29,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2090167337960339826}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8717033328748464411
@@ -45,3 +46,65 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundGarden.Managers.GameManager
   _foodItemManagerSO: {fileID: 11400000, guid: 6fe9ec69630b0a045bf244bc6d193995, type: 2}
+--- !u!1001 &461885433020214191
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3302747543771100937}
+    m_Modifications:
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5006208109400569544, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+      propertyPath: m_Name
+      value: ObjectPoolManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+--- !u!4 &2090167337960339826 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1975169577501790941, guid: 6b6279dc69ec1784ca467824ef3c6a6b, type: 3}
+  m_PrefabInstance: {fileID: 461885433020214191}
+  m_PrefabAsset: {fileID: 0}

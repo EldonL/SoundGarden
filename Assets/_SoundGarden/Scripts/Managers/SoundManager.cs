@@ -21,11 +21,7 @@ public class SoundManager : MonoBehaviour
     {
         if (_spawnLocation == null)
             return;
-
-        var waterFoodItem = GameManager.Instance.GetFoodItemObject(FoodId.Water);
-        var waterAudioClip = GameManager.Instance.GetFoodItemAudioClip(FoodId.Water);
-        var spawnedWater = Instantiate(waterFoodItem, _spawnLocation.position, _spawnLocation.rotation, _spawnLocation);
-        spawnedWater.Init(FoodId.Water, waterAudioClip);
+        GameManager.Instance.SpawnFoodItem(FoodId.Water, _spawnLocation.position, _spawnLocation.rotation);
     }
 
     internal void PlayFoodClip(FoodItem foodItem)

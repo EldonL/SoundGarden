@@ -6,8 +6,8 @@ namespace SoundGarden.Managers
 {
     public class GameManager : MonoBehaviour
     {
-        public static GameManager Instance; 
-        [SerializeField] private FoodItemManagerSO _foodItemManagerSO; 
+        public static GameManager Instance;
+        [SerializeField] private FoodItemManagerSO _foodItemManagerSO;
 
         private void Awake()
         {
@@ -21,17 +21,28 @@ namespace SoundGarden.Managers
             }
         }
 
-        internal FoodItem GetFoodItemObject(FoodId foodId)
+        internal void SpawnFoodItem(FoodId foodId, Vector3 spawnPosition, Quaternion spawnRotation)
+        {
+            var foodItem = GetFoodItemObject(foodId);
+            var foodAudioClip = GetFoodItemAudioClip(foodId);
+            var pool = ObjectPoolManager.Instance;
+            var spawnedFoodItem = pool.RemoveFromPool(foodItem.gameObject, spawnPosition, spawnRotation).GetComponent<FoodItem>();
+            spawnedFoodItem.Init(foodId, foodAudioClip);
+        }
+
+        private FoodItem GetFoodItemObject(FoodId foodId)
         {
             var result = _foodItemManagerSO.FoodItems.Find(foodItem => foodItem._FoodIdEnum == foodId);
             return result.FoodPrefab;
         }
 
-        internal AudioClip GetFoodItemAudioClip(FoodId foodId)
+        private AudioClip GetFoodItemAudioClip(FoodId foodId)
         {
             var result = _foodItemManagerSO.FoodItems.Find(foodItem => foodItem._FoodIdEnum == foodId);
             return result.FoodAudioClip;
         }
+
+
     }
 
 }

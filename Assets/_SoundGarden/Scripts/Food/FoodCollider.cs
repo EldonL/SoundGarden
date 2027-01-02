@@ -1,3 +1,4 @@
+using SoundGarden.Managers;
 using UnityEngine;
 
 namespace SoundGarden.Food
@@ -12,6 +13,10 @@ namespace SoundGarden.Food
             if (isActiveAndEnabled && _soundManager != null && other.GetComponentInParent<FoodItem>() is FoodItem foodItem)
             {
                 _soundManager.PlayFoodClip(foodItem);
+                if (foodItem.FoodIdType != FoodId.Water)
+                {
+                    ObjectPoolManager.Instance.AddToPool(foodItem.gameObject);
+                }
             }
         }
     }
