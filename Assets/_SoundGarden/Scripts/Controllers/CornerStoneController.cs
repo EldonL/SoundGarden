@@ -22,7 +22,6 @@ namespace SoundGarden.Controllers
         void Start()
         {
             GameManager.Instance.SpawnFoodItem(FoodId.Carrot,_tempSpawnPointShouldBeMovedToAShelfInsteadAtSomePoint.position, _tempSpawnPointShouldBeMovedToAShelfInsteadAtSomePoint.rotation);
-            GameManager.Instance.SpawnFoodItem(FoodId.Pepper,_tempSpawnPointShouldBeMovedToAShelfInsteadAtSomePoint.position, _tempSpawnPointShouldBeMovedToAShelfInsteadAtSomePoint.rotation);
         }
 
     }

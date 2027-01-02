@@ -247,10 +247,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2105498798307888682}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82b6e9cac503de5429d4be9dfa5a749d, type: 3}
+  m_Script: {fileID: 11500000, guid: 40d2ff4f67ac45aab11025a436e57b7a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundGarden.Food.FoodItem
-  _audioSource: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::SoundGarden.Food.PepperShaker
+  _spoutOffset: {x: 0, y: 0.118, z: 0}
+  _maximumTiltFromDown: 40
+  _shakeSpeed: 0.35
+  _dispenseInterval: 0.18
 --- !u!65 &5288743441493078392
 BoxCollider:
   m_ObjectHideFlags: 0
