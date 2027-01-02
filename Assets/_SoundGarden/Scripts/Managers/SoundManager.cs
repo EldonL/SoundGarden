@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SoundGarden.Controllers;
 using SoundGarden.Food;
 using SoundGarden.Managers;
 using UnityEngine;
@@ -10,6 +11,7 @@ public class SoundManager : MonoBehaviour
     private const double ScheduleLeadSeconds = 0.1;
     [SerializeField] private Transform _spawnLocation;
     private AudioSource _audioSource;
+    private FoodItem _spawnedWater;
     private double _loopStartDspTime;
 
     private void Awake()
@@ -17,11 +19,37 @@ public class SoundManager : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
     }
 
+    private void OnEnable() => CornerStoneController.DrainThePotEvent += OnDrainThePot;
+
+    private void OnDisable() => CornerStoneController.DrainThePotEvent -= OnDrainThePot;
+
     private void Start()
     {
         if (_spawnLocation == null)
             return;
-        GameManager.Instance.SpawnFoodItem(FoodId.Water, _spawnLocation.position, _spawnLocation.rotation);
+        _spawnedWater = GameManager.Instance.SpawnFoodItem(FoodId.Water, _spawnLocation.position, _spawnLocation.rotation);
+    }
+
+    private void OnDrainThePot()
+    {
+        _audioSource.Stop();
+        _audioSource.clip = null;
+        _audioSource.loop = false;
+
+        foreach (var source in _foodLoops.Values)
+        {
+            if (source == null || source == _audioSource)
+                continue;
+
+            source.Stop();
+            Destroy(source);
+        }
+
+        _foodLoops.Clear();
+        _loopStartDspTime = 0;
+
+        if (_spawnedWater != null && ObjectPoolManager.Instance.AddToPool(_spawnedWater.gameObject))
+            _spawnedWater = null;
     }
 
     internal void PlayFoodClip(FoodItem foodItem)

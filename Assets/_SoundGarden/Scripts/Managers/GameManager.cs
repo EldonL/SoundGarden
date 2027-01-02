@@ -21,13 +21,14 @@ namespace SoundGarden.Managers
             }
         }
 
-        internal void SpawnFoodItem(FoodId foodId, Vector3 spawnPosition, Quaternion spawnRotation)
+        internal FoodItem SpawnFoodItem(FoodId foodId, Vector3 spawnPosition, Quaternion spawnRotation)
         {
             var foodItem = GetFoodItemObject(foodId);
             var foodAudioClip = GetFoodItemAudioClip(foodId);
             var pool = ObjectPoolManager.Instance;
             var spawnedFoodItem = pool.RemoveFromPool(foodItem.gameObject, spawnPosition, spawnRotation).GetComponent<FoodItem>();
             spawnedFoodItem.Init(foodId, foodAudioClip);
+            return spawnedFoodItem;
         }
 
         private FoodItem GetFoodItemObject(FoodId foodId)
